@@ -3,30 +3,323 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
+  <title>Sales Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f2f5;
+      color: #1a202c;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 220px;
+      flex-shrink: 0;
+      background: #1e2a3a;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+    }
+
+    .sidebar-logo {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sidebar-logo .company {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .sidebar-logo .tagline {
+      font-size: 11px;
+      color: #8899aa;
+      margin-top: 2px;
+    }
+
+    .sidebar-section-label {
+      padding: 20px 20px 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #5a7a99;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      cursor: pointer;
+      color: #9eb3c8;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+      user-select: none;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,0.05);
+      color: #e2ecf5;
+    }
+
+    .nav-item.active {
+      background: rgba(99,179,237,0.12);
+      color: #63b3ed;
+      border-left-color: #63b3ed;
+    }
+
+    .nav-item .icon {
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    /* ── Main ── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+    }
+
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a202c;
+    }
+
+    .topbar .meta {
+      font-size: 13px;
+      color: #718096;
+    }
+
+    .content {
+      padding: 28px 32px;
+      flex: 1;
+    }
+
+    /* ── KPI Grid ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+      border-top: 4px solid transparent;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .kpi-card.blue  { border-top-color: #4299e1; }
+    .kpi-card.green { border-top-color: #48bb78; }
+    .kpi-card.purple{ border-top-color: #9f7aea; }
+    .kpi-card.orange{ border-top-color: #ed8936; }
+    .kpi-card.teal  { border-top-color: #38b2ac; }
+    .kpi-card.red   { border-top-color: #fc8181; }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #718096;
+      margin-bottom: 10px;
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 700;
+      color: #1a202c;
+      line-height: 1;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: #718096;
+      margin-top: 6px;
+    }
+
+    .kpi-delta {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .kpi-delta.up   { background: #c6f6d5; color: #276749; }
+    .kpi-delta.down { background: #fed7d7; color: #9b2c2c; }
+    .kpi-delta.flat { background: #e2e8f0; color: #4a5568; }
+
+    /* ── Section header ── */
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #4a5568;
+    }
+
+    .section-header p {
+      font-size: 13px;
+      color: #a0aec0;
+      margin-top: 2px;
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <h1>Welcome to My Portfolio</h1>
-  </header>
-  
-  <section id="about">
-    <h2>About Me</h2>
-    <img src="IMG_5033.jpg" alt="Profile Photo" style="max-width: 300px; border-radius: 10px;">
-    <p>This is a sample portfolio page.</p>
-  </section>
-  
-  <section id="resume">
-    <h2>Resume</h2>
-    <p>
-      <!-- Replace with your actual LinkedIn URL -->
-      <a href="https://www.linkedin.com/in/your-linkedin" target="_blank">View on LinkedIn</a>
-    </p>
-  </section>
-  
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Feel free to reach out!</p>
-  </section>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="company">DataCo</div>
+    <div class="tagline">Enterprise Analytics</div>
+  </div>
+
+  <div class="sidebar-section-label">Departments</div>
+
+  <div class="nav-item active" data-dept="sales">
+    <span class="icon">📈</span> Sales
+  </div>
+  <div class="nav-item" data-dept="finance">
+    <span class="icon">💰</span> Finance
+  </div>
+  <div class="nav-item" data-dept="warehouse">
+    <span class="icon">🏭</span> Warehouse
+  </div>
+  <div class="nav-item" data-dept="logistics">
+    <span class="icon">🚚</span> Logistics
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <h1 id="page-title">Sales Dashboard</h1>
+    <span class="meta" id="page-meta">Q1 2026 · DataCo Inc.</span>
+  </div>
+
+  <div class="content">
+    <div class="section-header">
+      <h2 id="section-subtitle">Key Performance Indicators</h2>
+      <p id="section-desc">Real-time metrics for the Sales department</p>
+    </div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+  </div>
+</div>
+
+<script>
+  const departments = {
+    sales: {
+      title: 'Sales Dashboard',
+      subtitle: 'Key Performance Indicators',
+      desc: 'Real-time metrics for the Sales department',
+      cards: [
+        { label: 'Total Revenue',     value: '$4.2M',   sub: 'Fiscal year to date',      delta: '+12% vs last year', trend: 'up',   color: 'blue'   },
+        { label: 'Monthly Sales',     value: '$347K',   sub: 'March 2026',                delta: '+8% vs Feb',        trend: 'up',   color: 'green'  },
+        { label: 'Active Customers',  value: '1,847',   sub: 'Unique accounts',           delta: '+43 this month',    trend: 'up',   color: 'purple' },
+        { label: 'Win Rate',          value: '34%',     sub: 'Closed-won vs total deals', delta: '-2% vs last qtr',   trend: 'down', color: 'orange' },
+        { label: 'Avg Deal Size',     value: '$12,500', sub: 'Per closed-won opportunity',delta: '+$800 vs Q4',       trend: 'up',   color: 'teal'   },
+        { label: 'Pipeline Value',    value: '$8.9M',   sub: 'Open opportunities',        delta: '+$1.1M this week',  trend: 'up',   color: 'blue'   },
+      ]
+    },
+    finance: {
+      title: 'Finance Dashboard',
+      subtitle: 'Financial Health Indicators',
+      desc: 'Real-time metrics for the Finance department',
+      cards: [
+        { label: 'Net Profit',        value: '$892K',   sub: 'Q1 2026',                   delta: '+18% vs Q1 2025',   trend: 'up',   color: 'green'  },
+        { label: 'Operating Margin',  value: '21.2%',   sub: 'EBITDA adjusted',           delta: '+1.4pts vs Q4',     trend: 'up',   color: 'blue'   },
+        { label: 'Monthly Cash Flow', value: '$1.1M',   sub: 'Net operating cash flow',   delta: '+$130K vs Feb',     trend: 'up',   color: 'teal'   },
+        { label: 'Accounts Receivable', value: '$650K', sub: 'Outstanding invoices',      delta: '-$45K this week',   trend: 'down', color: 'orange' },
+        { label: 'Budget Utilization',value: '87%',     sub: 'Q1 spend vs plan',          delta: 'On track',          trend: 'flat', color: 'purple' },
+        { label: 'YTD Expenses',      value: '$3.8M',   sub: 'Jan – Mar 2026',            delta: '+3% vs plan',       trend: 'down', color: 'red'    },
+      ]
+    },
+    warehouse: {
+      title: 'Warehouse Dashboard',
+      subtitle: 'Inventory & Operations Indicators',
+      desc: 'Real-time metrics for the Warehouse department',
+      cards: [
+        { label: 'Total SKUs',        value: '12,450',  sub: 'Active product lines',      delta: '+220 this month',   trend: 'up',   color: 'blue'   },
+        { label: 'Inventory Value',   value: '$3.2M',   sub: 'Current stock valuation',   delta: '-$80K vs last week',trend: 'down', color: 'orange' },
+        { label: 'Fulfillment Rate',  value: '96.4%',   sub: 'Orders shipped on time',    delta: '+0.6pts vs Feb',    trend: 'up',   color: 'green'  },
+        { label: 'Avg Pick Time',     value: '8.2 min', sub: 'Per order line item',       delta: '-0.4 min vs target',trend: 'up',   color: 'teal'   },
+        { label: 'Stock Turnover',    value: '6.8×',    sub: 'Annualized rate',           delta: '+0.3× vs Q4',       trend: 'up',   color: 'purple' },
+        { label: 'Low Stock Alerts',  value: '23',      sub: 'SKUs below reorder point',  delta: '+5 since yesterday',trend: 'down', color: 'red'    },
+      ]
+    },
+    logistics: {
+      title: 'Logistics Dashboard',
+      subtitle: 'Delivery & Fleet Indicators',
+      desc: 'Real-time metrics for the Logistics department',
+      cards: [
+        { label: 'On-Time Delivery',  value: '94.7%',   sub: 'All carriers, Mar 2026',    delta: '+1.2pts vs Feb',    trend: 'up',   color: 'green'  },
+        { label: 'Avg Delivery Time', value: '2.3 days',sub: 'Door-to-door average',      delta: '-0.2 days vs Q4',   trend: 'up',   color: 'blue'   },
+        { label: 'Monthly Shipments', value: '8,412',   sub: 'March 2026',                delta: '+634 vs Feb',       trend: 'up',   color: 'teal'   },
+        { label: 'Return Rate',       value: '2.1%',    sub: 'Of total shipped units',    delta: '+0.3pts vs target', trend: 'down', color: 'red'    },
+        { label: 'Freight Cost/Unit', value: '$4.80',   sub: 'Average across all routes', delta: '-$0.15 vs Q4',      trend: 'up',   color: 'purple' },
+        { label: 'Fleet Utilization', value: '88%',     sub: 'Active routes vs capacity', delta: 'On target',         trend: 'flat', color: 'orange' },
+      ]
+    }
+  };
+
+  function renderDept(key) {
+    const dept = departments[key];
+
+    document.title = dept.title;
+    document.getElementById('page-title').textContent = dept.title;
+    document.getElementById('section-subtitle').textContent = dept.subtitle;
+    document.getElementById('section-desc').textContent = dept.desc;
+
+    const grid = document.getElementById('kpi-grid');
+    grid.innerHTML = dept.cards.map(c => `
+      <div class="kpi-card ${c.color}">
+        <div class="kpi-label">${c.label}</div>
+        <div class="kpi-value">${c.value}</div>
+        <div class="kpi-sub">${c.sub}</div>
+        <span class="kpi-delta ${c.trend}">${c.delta}</span>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.toggle('active', el.dataset.dept === key);
+    });
+  }
+
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.addEventListener('click', () => renderDept(el.dataset.dept));
+  });
+
+  renderDept('sales');
+</script>
 </body>
 </html>
